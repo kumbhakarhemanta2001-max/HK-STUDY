@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Exam Portal</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f6f8;
+}
+
+/* Navbar */
+.navbar{
+background:#1a237e;
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+padding:10px;
+}
+
+.logo{
+color:white;
+font-size:20px;
+font-weight:bold;
+margin-right:20px;
+}
+
+.menu{
+list-style:none;
+display:flex;
+margin:0;
+padding:0;
+flex-wrap:wrap;
+}
+
+.menu li{
+position:relative;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:10px 14px;
+display:block;
+}
+
+.menu a:hover{
+background:#3949ab;
+}
+
+/* Dropdown */
+.dropdown-menu{
+display:none;
+position:absolute;
+background:white;
+min-width:180px;
+box-shadow:0 0 8px rgba(0,0,0,0.3);
+z-index:1000;
+}
+
+.dropdown-menu a{
+color:#000;
+}
+
+.dropdown:hover .dropdown-menu{
+display:block;
+}
+
+/* Marquee */
+.notice-bar{
+background:#ffeb3b;
+padding:10px;
+font-weight:bold;
+font-size:15px;
+}
+
+/* Hero */
+.hero{
+background:#e8eaf6;
+padding:40px 15px;
+text-align:center;
+}
+
+.hero h1{
+color:#1a237e;
+font-size:32px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+/* Sections */
+.section{
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.container{
+max-width:1000px;
+margin:20px auto;
+padding:20px;
+background:white;
+border-radius:6px;
+box-shadow:0 0 6px rgba(0,0,0,0.1);
+}
+
+.question{
+margin-bottom:20px;
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.question h3{
+font-size:16px;
+}
+
+.options label{
+display:block;
+margin-bottom:5px;
+cursor:pointer;
+}
+
+button{
+margin-top:20px;
+padding:10px 18px;
+background:#1a237e;
+color:white;
+border:none;
+border-radius:4px;
+font-size:15px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+background:#eef;
+padding:10px;
+border-radius:4px;
+}
+
+.explanation{
+margin-top:6px;
+padding:6px;
+background:#f9f9f9;
+border-radius:4px;
+font-size:14px;
+display:none;
+}
+
+/* Footer */
+footer{
+background:#1a237e;
+color:white;
+padding:15px;
+text-align:center;
+margin-top:30px;
+font-size:14px;
+}
+
+footer a{
+color:white;
+text-decoration:none;
+margin:0 8px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+.hero h1{
+font-size:24px;
+}
+.menu{
+flex-direction:column;
+width:100%;
+}
+.dropdown-menu{
+position:static;
+box-shadow:none;
+}
+/* Advanced Search */
+.search-container{
+position:relative;
+margin-left:auto;
+}
+
+.search-container input{
+padding:7px 10px;
+border-radius:4px;
+border:none;
+outline:none;
+font-size:14px;
+width:220px;
+}
+
+.search-results{
+position:absolute;
+top:38px;
+left:0;
+right:0;
+background:white;
+border:1px solid #ccc;
+border-top:none;
+max-height:250px;
+overflow-y:auto;
+display:none;
+z-index:2000;
+}
+
+.search-results div{
+padding:10px;
+cursor:pointer;
+border-bottom:1px solid #eee;
+font-size:14px;
+}
+
+.search-results div:hover{
+background:#f1f1f1;
+}
+
+/* Mobile */
+@media(max-width:768px){
+.search-container{
+width:100%;
+margin:10px 0;
+}
+.search-container input{
+width:100%;
+}
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">📘 HK STUDY</div>
+
+  <ul class="menu">
+    <li><a href="#">Home</a></li>
+
+    <li><a href="current_affairs.html">Current Affairs</a></li>
+
+    <li class="dropdown">
+      <a href="#">SSC ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="ssc_mts.html">SSC MTS</a></li>
+        <li><a href="ssc_chsl.html">SSC CHSL</a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="#">RRB ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">RRB Group D</a></li>
+        <li><a href="#">RRB Technician Grade 3</a></li>
+        <li><a href="#">RRB NTPC</a></li>
+      </ul>
+    </li>
+
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- MARQUEE NOTICE -->
+<div class="notice-bar">
+<marquee onmouseover="this.stop();" onmouseout="this.start();">
+📢 New RRB Group D Mock Test Available |
+📘 SSC CHSL Math PDF Download |
+📰 Daily Current Affairs Quiz Updated |
+⏰ আজকের GK Mock Test দিন
+</marquee>
+</div>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search exams, notes, mock test...">
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+<h1>Welcome to HK STUDY Portal</h1>
+<p>Free Notes • Mock Test • Quiz • Current Affairs • PDF Download</p>
+</div>
+
+<!-- CATEGORY SECTION -->
+<div class="section">
+<h2>📚 SSC MTS MOCK TEST1</h2>
+
+<div class="cards">
+
+<div class="container">
+
+<form id="quizForm">
+
+<!-- প্রশ্ন ১ -->
+<div class="question" id="q1">
+<h3>1. কোন যন্ত্র দিয়ে বিদ্যুৎ প্রবাহ মাপা হয়?</h3>
+<label><input type="radio" name="q1" value="a"> ভোল্টমিটার</label>
+<label><input type="radio" name="q1" value="b"> অ্যামিটার</label>
+<label><input type="radio" name="q1" value="c"> থার্মোমিটার</label>
+<label><input type="radio" name="q1" value="d"> ব্যারোমিটার</label>
+<p class="explanation" id="exp-q1"></p>
+</div>
+
+<!-- প্রশ্ন ২ -->
+<div class="question" id="q2">
+<h3>2. বলের একক কী?</h3>
+<label><input type="radio" name="q2" value="a"> জুল</label>
+<label><input type="radio" name="q2" value="b"> ওয়াট</label>
+<label><input type="radio" name="q2" value="c"> নিউটন</label>
+<label><input type="radio" name="q2" value="d"> প্যাসকেল</label>
+<p class="explanation" id="exp-q2"></p>
+</div>
+
+<!-- প্রশ্ন ৩ -->
+<div class="question" id="q3">
+<h3>3. শ্বাসপ্রশ্বাসের জন্য কোন গ্যাস প্রয়োজন?</h3>
+<label><input type="radio" name="q3" value="a"> নাইট্রোজেন</label>
+<label><input type="radio" name="q3" value="b"> কার্বন ডাই অক্সাইড</label>
+<label><input type="radio" name="q3" value="c"> অক্সিজেন</label>
+<label><input type="radio" name="q3" value="d"> হাইড্রোজেন</label>
+<p class="explanation" id="exp-q3"></p>
+</div>
+
+<!-- প্রশ্ন ৪ -->
+<div class="question" id="q4">
+<h3>4. বেগের সূত্র কী?</h3>
+<label><input type="radio" name="q4" value="a"> দূরত্ব × সময়</label>
+<label><input type="radio" name="q4" value="b"> দূরত্ব / সময়</label>
+<label><input type="radio" name="q4" value="c"> সময় / দূরত্ব</label>
+<label><input type="radio" name="q4" value="d"> বল / ভর</label>
+<p class="explanation" id="exp-q4"></p>
+</div>
+
+<!-- প্রশ্ন ৫ -->
+<div class="question" id="q5">
+<h3>5. কোন গ্রহকে লাল গ্রহ বলা হয়?</h3>
+<label><input type="radio" name="q5" value="a"> পৃথিবী</label>
+<label><input type="radio" name="q5" value="b"> শুক্র</label>
+<label><input type="radio" name="q5" value="c"> মঙ্গল</label>
+<label><input type="radio" name="q5" value="d"> বৃহস্পতি</label>
+<p class="explanation" id="exp-q5"></p>
+</div>
+<!-- প্রশ্ন 6 -->
+<div class="question" id="q6">
+<h3>6. কোন ভিটামিনের রাসায়নিক নাম" টোকোফেরল"?</h3>
+<label><input type="radio" name="q6" value="a"> Vit K</label>
+<label><input type="radio" name="q6" value="b"> Vit E</label>
+<label><input type="radio" name="q6" value="c"> Vit B12</label>
+<label><input type="radio" name="q6" value="d"> Vit C</label>
+<p class="explanation" id="exp-q6"></p>
+</div>
+<!-- প্রশ্ন 7 -->
+<div class="question" id="q7">
+<h3>7. তরাইনের প্রথম যুদ্ধ কবে হয়?</h3>
+<label><input type="radio" name="q7" value="a"> 1190</label>
+<label><input type="radio" name="q7" value="b"> 1191</label>
+<label><input type="radio" name="q7" value="c"> 1192</label>
+<label><input type="radio" name="q7" value="d"> 1193</label>
+<p class="explanation" id="exp-q7"></p>
+</div>
+<!-- প্রশ্ন 8 -->
+<div class="question" id="q8">
+<h3>8. তুখলক বংশের প্রতিষ্ঠাতা কে?</h3>
+<label><input type="radio" name="q8" value="a"> গিয়াসুদ্দিন তুঘলক</label>
+<label><input type="radio" name="q8" value="b"> গিয়াসুদ্দিন বলবন</label>
+<label><input type="radio" name="q8" value="c"> ফিরোজ শাহ</label>
+<label><input type="radio" name="q8" value="d"> কুলি কুতুব শাহ</label>
+<p class="explanation" id="exp-q8"></p>
+</div>
+<!-- প্রশ্ন 9 -->
+<div class="question" id="q9">
+<h3>9. নিচের কোন ব্যক্তির সময় হিন্দু বিধবা পুনর্বিবাহ চালু হয় ?</h3>
+<label><input type="radio" name="q9" value="a"> নৰ্থবুক</label>
+<label><input type="radio" name="q9" value="b"> বেন্টিঙ্ক</label>
+<label><input type="radio" name="q9" value="c"> ক্যানিং</label>
+<label><input type="radio" name="q9" value="d"> এলেনব্রো</label>
+<p class="explanation" id="exp-q9"></p>
+</div>
+<button type="button" onclick="submitTest()">Submit</button>
+
+<div id="result"></div>
+
+</form>
+
+</div>
+<!-- FOOTER -->
+<footer>
+<p>
+<a href="about-us.html">About Us</a> |
+<a href="contact-us.html">Contact Us</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</p>
+<p>© 2026 HK STUDY Portal | Free Education for All</p>
+</footer>
+<script>
+const data = [
+  {name:"Current Affairs", link:"current_affairs.html"},
+  {name:"Daily Current Affairs Quiz", link:"daily_current_affairs.html"},
+  {name:"SSC MTS Mock Test", link:"ssc_mts.html"},
+  {name:"SSC CHSL Math Notes", link:"ssc_chsl.html"},
+  {name:"RRB Group D Mock Test", link:"rrb_groupd.html"},
+  {name:"RRB Technician Grade 3", link:"rrb_technician.html"},
+  {name:"RRB NTPC Practice Set", link:"rrb_ntpc.html"},
+  {name:"Life Science Notes", link:"life_science.html"},
+  {name:"MP Science Question", link:"mp_science.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", function(){
+  let query = this.value.toLowerCase();
+  searchResults.innerHTML = "";
+
+  if(query === ""){
+    searchResults.style.display = "none";
+    return;
+  }
+
+  let filtered = data.filter(item => 
+    item.name.toLowerCase().includes(query)
+  );
+
+  if(filtered.length === 0){
+    searchResults.innerHTML = "<div>No result found</div>";
+  } else {
+    filtered.forEach(item=>{
+      let div = document.createElement("div");
+      div.textContent = item.name;
+      div.onclick = function(){
+        window.location.href = item.link;
+      };
+      searchResults.appendChild(div);
+    });
+  }
+
+  searchResults.style.display = "block";
+});
+
+// Hide when click outside
+document.addEventListener("click", function(e){
+  if(!document.querySelector(".search-container").contains(e.target)){
+    searchResults.style.display = "none";
+  }
+});
+</script>
+<script>
+// TIMER - 25 MINUTES
+let totalTime = 25 * 60;
+
+const timerInterval = setInterval(function(){
+let minutes = Math.floor(totalTime / 60);
+let seconds = totalTime % 60;
+
+document.getElementById("time").innerHTML =
+(minutes < 10 ? "0"+minutes : minutes) + ":" +
+(seconds < 10 ? "0"+seconds : seconds);
+
+if(totalTime <= 0){
+clearInterval(timerInterval);
+alert("সময় শেষ! পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হচ্ছে।");
+submitTest();
+}
+totalTime--;
+},1000);
+
+// সঠিক উত্তর
+const answers = {
+q1:"b",
+q2:"c",
+q3:"c",
+q4:"b",
+q5:"c",
+q6:"b",
+q7:"b",
+q8:"a",
+q9:"c"
+};
+
+// ব্যাখ্যা
+const explanations = {
+q1:"▪️অ্যামিটার দিয়ে বিদ্যুৎ প্রবাহ (Electric Current) মাপা হয়।",
+q2:"▪️বল বা Force-এর একক হলো নিউটন (Newton)।",
+q3:"▪️মানবদেহের শ্বাসপ্রশ্বাসের জন্য অক্সিজেন অপরিহার্য।",
+q4:"▪️বেগ = অতিক্রান্ত দূরত্ব / সময়।",
+q5:"▪️মঙ্গল গ্রহের রঙ লালচে হওয়ায় একে লাল গ্রহ বলা হয়।",
+q6: "▪️ভিটামিন E এর রাসায়নিক নাম টোকোফেরল।",
+q7:"▪️তরাইনের প্রথম যুদ্ধ 1191 সালে হয় মহম্মদ ঘোরি এর পৃথ্বীরাজ চৌহান এর সাথে | এই যুদ্ধে পৃথ্বীরাজ চৌহান জয় লাভ করে|",
+q8:" ▪️তুঘলক বংশের প্রতিষ্ঠাতা হল গিয়াসুদ্দিন তুঘলক",
+q9:" ▪️লৰ্ড ক্যানিং এর সময় চালু হয় হিন্দু বিধবা বিবাহ |<br> ▪️এলেন ব্রো এর সময় দাস প্রথা নিষিদ্ধ হয় |<br> ▪️লৰ্ড উইলিয়াম বেন্টিঙ্ক এর সময় সতীদাহ প্রথা চালু হয় |<br> ▪️নর্থব্রুক এর সময় ন্যাটিভি ম্যারেজ অ্যাক্ট চালু হয় |"
+};
+
+// SUBMIT FUNCTION
+function submitTest(){
+clearInterval(timerInterval);
+
+let correct = 0;
+let wrong = 0;
+let total = 9; // এখন 7, আপনি 25 করবেন
+
+for(let q in answers){
+let selected = document.querySelector('input[name="'+q+'"]:checked');
+let questionDiv = document.getElementById(q);
+let exp = document.getElementById("exp-"+q);
+
+if(selected){
+if(selected.value === answers[q]){
+correct++;
+questionDiv.style.borderLeft = "5px solid green";
+exp.innerHTML = "✔️ সঠিক উত্তর।<br>" + explanations[q];
+exp.style.color = "green";
+}else{
+wrong++;
+questionDiv.style.borderLeft = "5px solid red";
+exp.innerHTML = "❌ ভুল উত্তর।<br>সঠিক উত্তর: " + answers[q].toUpperCase() + "<br>" + explanations[q];
+exp.style.color = "red";
+}
+}else{
+questionDiv.style.borderLeft = "5px solid orange";
+exp.innerHTML = "⚠️ এই প্রশ্নটি করা হয়নি।<br>সঠিক উত্তর: " + answers[q].toUpperCase() + "<br>" + explanations[q];
+exp.style.color = "orange";
+}
+
+exp.style.display = "block";
+}
+
+// MARKING SYSTEM
+let score = correct * 1 - wrong * 0.25;
+if(score < 0) score = 0;
+
+document.getElementById("result").innerHTML =
+"সঠিক উত্তর: " + correct + "<br>" +
+"ভুল উত্তর: " + wrong + "<br>" +
+"Negative Marking কাটা: " + (wrong * 0.25).toFixed(2) + "<br>" +
+"Final Score: " + score.toFixed(2) + " / " + total;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Exam Portal</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f6f8;
+}
+
+/* Navbar */
+.navbar{
+background:#1a237e;
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+padding:10px;
+}
+
+.logo{
+color:white;
+font-size:20px;
+font-weight:bold;
+margin-right:20px;
+}
+
+.menu{
+list-style:none;
+display:flex;
+margin:0;
+padding:0;
+flex-wrap:wrap;
+}
+
+.menu li{
+position:relative;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:10px 14px;
+display:block;
+}
+
+.menu a:hover{
+background:#3949ab;
+}
+
+/* Dropdown */
+.dropdown-menu{
+display:none;
+position:absolute;
+background:white;
+min-width:180px;
+box-shadow:0 0 8px rgba(0,0,0,0.3);
+z-index:1000;
+}
+
+.dropdown-menu a{
+color:#000;
+}
+
+.dropdown:hover .dropdown-menu{
+display:block;
+}
+
+/* Marquee */
+.notice-bar{
+background:#ffeb3b;
+padding:10px;
+font-weight:bold;
+font-size:15px;
+}
+
+/* Hero */
+.hero{
+background:#e8eaf6;
+padding:40px 15px;
+text-align:center;
+}
+
+.hero h1{
+color:#1a237e;
+font-size:32px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+/* Sections */
+.section{
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:6px;
+box-shadow:0 0 6px #ccc;
+text-align:center;
+}
+
+.card h3{
+color:#1a237e;
+}
+
+/* Footer */
+footer{
+background:#1a237e;
+color:white;
+padding:15px;
+text-align:center;
+margin-top:30px;
+font-size:14px;
+}
+
+footer a{
+color:white;
+text-decoration:none;
+margin:0 8px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+.hero h1{
+font-size:24px;
+}
+.menu{
+flex-direction:column;
+width:100%;
+}
+.dropdown-menu{
+position:static;
+box-shadow:none;
+}
+/* Advanced Search */
+.search-container{
+position:relative;
+margin-left:auto;
+}
+
+.search-container input{
+padding:7px 10px;
+border-radius:4px;
+border:none;
+outline:none;
+font-size:14px;
+width:220px;
+}
+
+.search-results{
+position:absolute;
+top:38px;
+left:0;
+right:0;
+background:white;
+border:1px solid #ccc;
+border-top:none;
+max-height:250px;
+overflow-y:auto;
+display:none;
+z-index:2000;
+}
+
+.search-results div{
+padding:10px;
+cursor:pointer;
+border-bottom:1px solid #eee;
+font-size:14px;
+}
+
+.search-results div:hover{
+background:#f1f1f1;
+}
+
+/* Mobile */
+@media(max-width:768px){
+.search-container{
+width:100%;
+margin:10px 0;
+}
+.search-container input{
+width:100%;
+}
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">📘 HK STUDY</div>
+
+  <ul class="menu">
+    <li><a href="#">Home</a></li>
+
+    <li><a href="#">Current Affairs</a></li>
+
+    <li class="dropdown">
+      <a href="#">SSC ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">SSC MTS</a></li>
+        <li><a href="#">SSC CHSL</a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="#">RRB ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">RRB Group D</a></li>
+        <li><a href="#">RRB Technician Grade 3</a></li>
+        <li><a href="#">RRB NTPC</a></li>
+      </ul>
+    </li>
+
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- MARQUEE NOTICE -->
+<div class="notice-bar">
+<marquee onmouseover="this.stop();" onmouseout="this.start();">
+📢 New RRB Group D Mock Test Available |
+📘 SSC CHSL Math PDF Download |
+📰 Daily Current Affairs Quiz Updated |
+⏰ আজকের GK Mock Test দিন
+</marquee>
+</div>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search exams, notes, mock test...">
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+<h1>Welcome to HK STUDY Portal</h1>
+<p>Free Notes • Mock Test • Quiz • Current Affairs • PDF Download</p>
+</div>
+
+<!-- CATEGORY SECTION -->
+<div class="section">
+<h2>📚 SSC MTS(Staff Selection Commission)</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>History</h3>
+<p><a href="#">Click Here</a></p>
+</div>
+
+<div class="card">
+<h3>Geography</h3>
+<p><a href="#">Click Here</a></p>
+</div>
+
+<div class="card">
+<h3>Static Gk</h3>
+<p><a href="#">Click Here</a></p>
+</div>
+
+<div class="card">
+<h3>Science</h3>
+<p><a href="mts_science.html">Click Here</a></p>
+</div>
+<div class="card">
+<h3>Mock test</h3>
+<p><a href="#">Click Here</a></p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>
+<a href="about-us.html">About Us</a> |
+<a href="contact-us.html">Contact Us</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</p>
+<p>© 2026 HK STUDY Portal | Free Education for All</p>
+</footer>
+<script>
+const data = [
+  {name:"Current Affairs", link:"current_affairs.html"},
+  {name:"Daily Current Affairs Quiz", link:"daily_current_affairs.html"},
+  {name:"SSC MTS Mock Test", link:"ssc_mts.html"},
+  {name:"SSC CHSL Math Notes", link:"ssc_chsl.html"},
+  {name:"RRB Group D Mock Test", link:"rrb_groupd.html"},
+  {name:"RRB Technician Grade 3", link:"rrb_technician.html"},
+  {name:"RRB NTPC Practice Set", link:"rrb_ntpc.html"},
+  {name:"Life Science Notes", link:"life_science.html"},
+  {name:"MP Science Question", link:"mp_science.html"}
+   {name:"SSC MTS", link:"ssc_mts.html"}
+    {name:"SSC CHSL", link:"ssc_chsl.html"}
+     {name:"SSC CGL", link:"ssc_cgl.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", function(){
+  let query = this.value.toLowerCase();
+  searchResults.innerHTML = "";
+
+  if(query === ""){
+    searchResults.style.display = "none";
+    return;
+  }
+
+  let filtered = data.filter(item => 
+    item.name.toLowerCase().includes(query)
+  );
+
+  if(filtered.length === 0){
+    searchResults.innerHTML = "<div>No result found</div>";
+  } else {
+    filtered.forEach(item=>{
+      let div = document.createElement("div");
+      div.textContent = item.name;
+      div.onclick = function(){
+        window.location.href = item.link;
+      };
+      searchResults.appendChild(div);
+    });
+  }
+
+  searchResults.style.display = "block";
+});
+
+// Hide when click outside
+document.addEventListener("click", function(e){
+  if(!document.querySelector(".search-container").contains(e.target)){
+    searchResults.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>

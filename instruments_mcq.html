@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Exam Portal</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f6f8;
+}
+
+/* Navbar */
+.navbar{
+background:#1a237e;
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+padding:10px;
+}
+
+.logo{
+color:white;
+font-size:20px;
+font-weight:bold;
+margin-right:20px;
+}
+
+.menu{
+list-style:none;
+display:flex;
+margin:0;
+padding:0;
+flex-wrap:wrap;
+}
+
+.menu li{
+position:relative;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:10px 14px;
+display:block;
+}
+
+.menu a:hover{
+background:#3949ab;
+}
+
+/* Dropdown */
+.dropdown-menu{
+display:none;
+position:absolute;
+background:white;
+min-width:180px;
+box-shadow:0 0 8px rgba(0,0,0,0.3);
+z-index:1000;
+}
+
+.dropdown-menu a{
+color:#000;
+}
+
+.dropdown:hover .dropdown-menu{
+display:block;
+}
+
+/* Marquee */
+.notice-bar{
+background:#ffeb3b;
+padding:10px;
+font-weight:bold;
+font-size:15px;
+}
+
+/* Hero */
+.hero{
+background:#e8eaf6;
+padding:40px 15px;
+text-align:center;
+}
+
+.hero h1{
+color:#1a237e;
+font-size:32px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+/* Sections */
+.section{
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.question{
+margin-bottom:20px;
+padding-bottom:10px;
+border-bottom:1px solid #ddd;
+}
+
+.question h3{
+font-size:17px;
+}
+
+.options label{
+display:block;
+margin-bottom:6px;
+font-size:15px;
+cursor:pointer;
+}
+
+.correct{
+color:green;
+font-weight:bold;
+}
+
+.wrong{
+color:red;
+font-weight:bold;
+}
+
+button{
+margin-top:20px;
+padding:10px 18px;
+background:#263238;
+color:white;
+border:none;
+border-radius:4px;
+font-size:15px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* Footer */
+footer{
+background:#1a237e;
+color:white;
+padding:15px;
+text-align:center;
+margin-top:30px;
+font-size:14px;
+}
+
+footer a{
+color:white;
+text-decoration:none;
+margin:0 8px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+.hero h1{
+font-size:24px;
+}
+.menu{
+flex-direction:column;
+width:100%;
+}
+.dropdown-menu{
+position:static;
+box-shadow:none;
+}
+/* Advanced Search */
+.search-container{
+position:relative;
+margin-left:auto;
+}
+
+.search-container input{
+padding:7px 10px;
+border-radius:4px;
+border:none;
+outline:none;
+font-size:14px;
+width:220px;
+}
+
+.search-results{
+position:absolute;
+top:38px;
+left:0;
+right:0;
+background:white;
+border:1px solid #ccc;
+border-top:none;
+max-height:250px;
+overflow-y:auto;
+display:none;
+z-index:2000;
+}
+
+.search-results div{
+padding:10px;
+cursor:pointer;
+border-bottom:1px solid #eee;
+font-size:14px;
+}
+
+.search-results div:hover{
+background:#f1f1f1;
+}
+
+/* Mobile */
+@media(max-width:768px){
+.search-container{
+width:100%;
+margin:10px 0;
+}
+.search-container input{
+width:100%;
+}
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">📘 HK STUDY</div>
+
+  <ul class="menu">
+    <li><a href="#">Home</a></li>
+
+    <li><a href="current_affairs.html">Current Affairs</a></li>
+
+    <li class="dropdown">
+      <a href="#">SSC ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="ssc_mts.html">SSC MTS</a></li>
+        <li><a href="ssc_chsl.html">SSC CHSL</a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="#">RRB ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">RRB Group D</a></li>
+        <li><a href="#">RRB Technician Grade 3</a></li>
+        <li><a href="#">RRB NTPC</a></li>
+      </ul>
+    </li>
+
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- MARQUEE NOTICE -->
+<div class="notice-bar">
+<marquee onmouseover="this.stop();" onmouseout="this.start();">
+📢 New RRB Group D Mock Test Available |
+📘 SSC CHSL Math PDF Download |
+📰 Daily Current Affairs Quiz Updated |
+⏰ আজকের GK Mock Test দিন
+</marquee>
+</div>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search exams, notes, mock test...">
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+<h1>Welcome to HK STUDY Portal</h1>
+<p>Free Notes • Mock Test • Quiz • Current Affairs • PDF Download</p>
+</div>
+
+<!-- CATEGORY SECTION -->
+<div class="section">
+<h2>📚 Exam Categories</h2>
+
+<div class="container">
+
+<form id="quizForm">
+
+<!-- Q1 -->
+<div class="question" id="q1-box">
+<h3>1. কোন যন্ত্র দিয়ে বৈদ্যুতিক প্রবাহ পরিমাপ করা হয়?</h3>
+<div class="options">
+<label><input type="radio" name="q1" value="a"> Voltmeter</label>
+<label><input type="radio" name="q1" value="b"> Ammeter</label>
+<label><input type="radio" name="q1" value="c"> Barometer</label>
+<label><input type="radio" name="q1" value="d"> Thermometer</label>
+</div>
+<p class="answer" id="a1"></p>
+</div>
+
+<!-- Q2 -->
+<div class="question" id="q2-box">
+<h3>2. তাপমাত্রা পরিমাপের যন্ত্র কোনটি?</h3>
+<div class="options">
+<label><input type="radio" name="q2" value="a"> Barometer</label>
+<label><input type="radio" name="q2" value="b"> Thermometer</label>
+<label><input type="radio" name="q2" value="c"> Hygrometer</label>
+<label><input type="radio" name="q2" value="d"> Calorimeter</label>
+</div>
+<p class="answer" id="a2"></p>
+</div>
+
+<!-- Q3 -->
+<div class="question" id="q3-box">
+<h3>3. বায়ুচাপ পরিমাপ করা হয় কোন যন্ত্রে?</h3>
+<div class="options">
+<label><input type="radio" name="q3" value="a"> Hygrometer</label>
+<label><input type="radio" name="q3" value="b"> Barometer</label>
+<label><input type="radio" name="q3" value="c"> Thermometer</label>
+<label><input type="radio" name="q3" value="d"> Anemometer</label>
+</div>
+<p class="answer" id="a3"></p>
+</div>
+
+<!-- Q4 -->
+<div class="question" id="q4-box">
+<h3>4. অতি সূক্ষ্ম দৈর্ঘ্য পরিমাপের যন্ত্র কোনটি?</h3>
+<div class="options">
+<label><input type="radio" name="q4" value="a"> Meter Scale</label>
+<label><input type="radio" name="q4" value="b"> Measuring Tape</label>
+<label><input type="radio" name="q4" value="c"> Screw Gauge</label>
+<label><input type="radio" name="q4" value="d"> Stopwatch</label>
+</div>
+<p class="answer" id="a4"></p>
+</div>
+
+<!-- Q5 -->
+<div class="question" id="q5-box">
+<h3>5. ক্ষুদ্র বিদ্যুৎ প্রবাহ সনাক্ত করার যন্ত্র কোনটি?</h3>
+<div class="options">
+<label><input type="radio" name="q5" value="a"> Voltmeter</label>
+<label><input type="radio" name="q5" value="b"> Ammeter</label>
+<label><input type="radio" name="q5" value="c"> Galvanometer</label>
+<label><input type="radio" name="q5" value="d"> Transformer</label>
+</div>
+<p class="answer" id="a5"></p>
+</div>
+
+<button type="button" onclick="checkResult()">Submit</button>
+
+<div id="result"></div>
+
+</form>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+<p>
+<a href="about-us.html">About Us</a> |
+<a href="contact-us.html">Contact Us</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</p>
+<p>© 2026 HK STUDY Portal | Free Education for All</p>
+</footer>
+<script>
+const data = [
+  {name:"Current Affairs", link:"current_affairs.html"},
+  {name:"Daily Current Affairs Quiz", link:"daily_current_affairs.html"},
+  {name:"SSC MTS Mock Test", link:"ssc_mts.html"},
+  {name:"SSC CHSL Math Notes", link:"ssc_chsl.html"},
+  {name:"RRB Group D Mock Test", link:"rrb_groupd.html"},
+  {name:"RRB Technician Grade 3", link:"rrb_technician.html"},
+  {name:"RRB NTPC Practice Set", link:"rrb_ntpc.html"},
+  {name:"Life Science Notes", link:"life_science.html"},
+  {name:"MP Science Question", link:"mp_science.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", function(){
+  let query = this.value.toLowerCase();
+  searchResults.innerHTML = "";
+
+  if(query === ""){
+    searchResults.style.display = "none";
+    return;
+  }
+
+  let filtered = data.filter(item => 
+    item.name.toLowerCase().includes(query)
+  );
+
+  if(filtered.length === 0){
+    searchResults.innerHTML = "<div>No result found</div>";
+  } else {
+    filtered.forEach(item=>{
+      let div = document.createElement("div");
+      div.textContent = item.name;
+      div.onclick = function(){
+        window.location.href = item.link;
+      };
+      searchResults.appendChild(div);
+    });
+  }
+
+  searchResults.style.display = "block";
+});
+
+// Hide when click outside
+document.addEventListener("click", function(e){
+  if(!document.querySelector(".search-container").contains(e.target)){
+    searchResults.style.display = "none";
+  }
+});
+</script>
+<script>
+function checkResult(){
+let score = 0;
+
+const answers = {
+q1: {correct:"b", text:"সঠিক উত্তর: Ammeter"},
+q2: {correct:"b", text:"সঠিক উত্তর: Thermometer"},
+q3: {correct:"b", text:"সঠিক উত্তর: Barometer"},
+q4: {correct:"c", text:"সঠিক উত্তর: Screw Gauge"},
+q5: {correct:"c", text:"সঠিক উত্তর: Galvanometer"}
+};
+
+for(let q in answers){
+let selected = document.querySelector('input[name="'+q+'"]:checked');
+let ansBox = document.getElementById("a"+q.substring(1));
+
+if(selected){
+if(selected.value === answers[q].correct){
+score++;
+ansBox.innerHTML = "✔️ " + answers[q].text;
+ansBox.className = "correct";
+}else{
+ansBox.innerHTML = "❌ " + answers[q].text;
+ansBox.className = "wrong";
+}
+}else{
+ansBox.innerHTML = "❌ " + answers[q].text;
+ansBox.className = "wrong";
+}
+}
+
+document.getElementById("result").innerHTML = 
+"আপনার স্কোর: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
